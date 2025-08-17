@@ -8,6 +8,7 @@ import (
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
 
+// todo: can be mutable
 const (
 	rows     = 4
 	cols     = 4
@@ -447,12 +448,8 @@ func main() {
 	rl.SetTextureFilter(rtMedium.Texture, rl.FilterBilinear)
 
 	for !rl.WindowShouldClose() {
-		fmt.Println("is gameover", game.gameOver)
 		if game.gameOver {
-			fmt.Println("hello")
 			// todo: put to function
-			// renderGameOver(rtSmall, rtMedium, font, screenW, screenH)
-
 			// Render full scene into tiny RT but scaled properly
 			scaleSmall := float32(rtSmall.Texture.Width) / float32(screenW)
 			rl.BeginTextureMode(rtSmall)
@@ -500,11 +497,9 @@ func main() {
 				fmt.Println("start")
 				x := genRandomIndex()
 				y := genRandomIndex()
-				fmt.Println(x, y)
 				game.grid[x][y] = randomTileValue()
 				x = genRandomIndex()
 				y = genRandomIndex()
-				fmt.Println(x, y)
 				game.grid[x][y] = randomTileValue()
 				game.startFlag = false
 			}
