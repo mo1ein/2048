@@ -11,7 +11,7 @@ After seeing some beautiful [raylib](https://www.raylib.com/) project, I decided
 </p>
 
 <p align="center">
-   <i> Here’s my version of the classic **2048** game. 🎮🧱</i>
+   <i> Here’s my version of the classic 2048 game. 🎮🧱</i>
 </p>
 
 ## Run
