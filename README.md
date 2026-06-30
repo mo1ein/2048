@@ -23,7 +23,11 @@ go mod tidy
 go run main.go
 ```
 
+### Build (optimized)
+
+```bash
+go build -ldflags="-s -w" -o 2048 .
+```
 
 ## TODO
 - [ ] leaderboard
-- [ ] better performance
