@@ -1,11 +1,15 @@
 package main
 
 import (
+	"embed"
 	"image/color"
 	"math/rand"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
+
+//go:embed riffic.otf
+var fontData embed.FS
 
 const (
 	cellSize = 212
@@ -341,7 +345,8 @@ func main() {
 	rl.SetTargetFPS(60)
 
 	initTileColors()
-	font := rl.LoadFont("riffic.otf")
+	fontBytes, _ := fontData.ReadFile("riffic.otf")
+	font := rl.LoadFontFromMemory("riffic.otf", fontBytes, int32(len(fontBytes)), nil)
 	game := NewGame()
 
 	for !rl.WindowShouldClose() {
