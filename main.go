@@ -346,7 +346,7 @@ func main() {
 
 	initTileColors()
 	fontBytes, _ := fontData.ReadFile("riffic.otf")
-	font := rl.LoadFontFromMemory("riffic.otf", fontBytes, fontSize, nil)
+	font := rl.LoadFontFromMemory(".otf", fontBytes, 32, nil)
 	game := NewGame()
 
 	for !rl.WindowShouldClose() {
